@@ -30,37 +30,40 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Genera progetto Android
-        run: |
-          flutter create \
-            --platforms=android \
-            --org it.paride \
-            --project-name merlino_tracker \
-            .
-
-      - name: Inserisce il codice dell'app
-        run: |
-          mkdir -p lib
-          cp app_main.dart lib/main.dart
-
-      - name: Rimuove il test Flutter predefinito
-        run: rm -f test/widget_test.dart
-      
       - name: Installa dipendenze
         run: flutter pub get
 
       - name: Analizza il progetto
         run: flutter analyze
 
-      - name: Compila APK
-        run: flutter build apk --debug
+      - name: Esegue i test
+        run: flutter test
 
-      - name: Rinomina APK
-        run: cp build/app/outputs/flutter-apk/app-debug.apk MerlinoTracker-v0.1-debug.apk
+      - name: Compila APK release separati per ABI
+        run: flutter build apk --release --split-per-abi
 
-      - name: Pubblica APK
+      - name: Compila APK release universale
+        run: flutter build apk --release
+
+      - name: Verifica firma APK universale
+        run: |
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          if [ -z "$APKSIGNER" ]; then
+            echo "apksigner non trovato in ANDROID_HOME=$ANDROID_HOME" >&2
+            exit 1
+          fi
+          "$APKSIGNER" verify --verbose --print-certs build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Pubblica APK ARM64
         uses: actions/upload-artifact@v4
         with:
-          name: MerlinoTracker-v0.1-APK
-          path: MerlinoTracker-v0.1-debug.apk
+          name: MerlinoTracker-v0.2-ARM64
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          retention-days: 30
+
+      - name: Pubblica APK universale
+        uses: actions/upload-artifact@v4
+        with:
+          name: MerlinoTracker-v0.2-Universal
+          path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30

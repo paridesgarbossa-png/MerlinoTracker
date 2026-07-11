@@ -588,12 +588,11 @@ class _CardShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final borderRadius = BorderRadius.circular(22);
+
     return Container(
-      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: const Color(0xFF161B22),
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.07)),
+        borderRadius: borderRadius,
         boxShadow: const [
           BoxShadow(
             color: Colors.black38,
@@ -602,7 +601,15 @@ class _CardShell extends StatelessWidget {
           ),
         ],
       ),
-      child: child,
+      child: Material(
+        color: const Color(0xFF161B22),
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: borderRadius,
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.07)),
+        ),
+        child: child,
+      ),
     );
   }
 }

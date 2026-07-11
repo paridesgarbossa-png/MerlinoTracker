@@ -5,10 +5,7 @@
 build/
 .flutter-plugins
 .flutter-plugins-dependencies
-pubspec.lock
 
-# Android generated in CI
-android/
 
 # IDE
 .idea/
