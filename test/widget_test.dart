@@ -17,7 +17,7 @@ void main() {
       100,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.text('Fai suonare il collare'), findsOneWidget);
 
     await tester.scrollUntilVisible(
@@ -25,7 +25,17 @@ void main() {
       100,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+
     expect(find.text('Geofence casa'), findsOneWidget);
+    expect(find.text('Raggio 250 metri'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Dentro zona sicura'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pump();
+    expect(find.text('Dentro zona sicura'), findsOneWidget);
   });
 }

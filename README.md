@@ -65,3 +65,8 @@ build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 - Impostato il nome visibile Android **Merlino Tracker**.
 - Aggiornata GitHub Actions per build release separate per ABI e pubblicazione dell'APK ARM64.
 - Aggiunte regole progetto in `AGENTS.md`.
+
+## Correzioni test widget
+
+- Il test widget scorre la `ListView` prima di verificare i controlli della sezione sicurezza non inizialmente visibili.
+- Le schede dell'app usano una superficie `Material` interna per mantenere visivamente lo stesso sfondo e consentire a `SwitchListTile` di gestire correttamente ink e background nei test.
