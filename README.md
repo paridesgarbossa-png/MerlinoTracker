@@ -70,3 +70,9 @@ build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 
 - Il test widget scorre la `ListView` prima di verificare i controlli della sezione sicurezza non inizialmente visibili.
 - Le schede dell'app usano una superficie `Material` interna per mantenere visivamente lo stesso sfondo e consentire a `SwitchListTile` di gestire correttamente ink e background nei test.
+
+## Firma APK v0.2
+
+- La build release v0.2 usa temporaneamente la firma debug di Android per consentire l'installazione manuale dell'APK fuori dal Play Store durante i test.
+- La pipeline genera sia APK separati per ABI sia un APK universale `app-release.apk`, verifica la firma con `apksigner verify` e pubblica l'artifact `MerlinoTracker-v0.2-Universal`.
+- Non sono stati aggiunti keystore, password o segreti al repository.
