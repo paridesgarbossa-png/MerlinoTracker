@@ -1,10 +1,12 @@
-# Merlino Tracker v0.1
+# Merlino Tracker v0.2
 
-Prototipo Android Flutter del tracker GPS per Merlino.
+Progetto Android Flutter del tracker GPS per Merlino, riordinato dalla v0.1 in una struttura Flutter standard e pronto per la compilazione Android.
 
-## Cosa funziona nella v0.1
+## Cosa funziona nella v0.2
 
-- schermata principale nativa Flutter;
+Le funzioni visibili del prototipo v0.1 sono mantenute senza cambiamenti intenzionali di comportamento:
+
+- schermata principale nativa Flutter in `lib/main.dart`;
 - mappa OpenStreetMap;
 - posizione simulata;
 - geofence simulato da 250 metri;
@@ -13,37 +15,53 @@ Prototipo Android Flutter del tracker GPS per Merlino.
 - modalità live simulata;
 - comando buzzer simulato.
 
-Non è ancora collegata a un tracker reale e non include notifiche Firebase.
+Non è ancora collegata a un tracker reale e non include notifiche Firebase, credenziali o segreti.
+
+## Struttura del progetto
+
+- `lib/main.dart`: entrypoint dell'app e widget `MerlinoTrackerApp`.
+- `test/widget_test.dart`: test widget sui controlli principali della schermata.
+- `android/`: progetto Android Flutter con package `it.paride.merlino_tracker` e nome visibile **Merlino Tracker**.
+- `.github/workflows/build-android.yml`: pipeline CI per analisi, test e build APK release ARM64.
+- `AGENTS.md`: regole operative per le modifiche future.
+
+## Sviluppo locale
+
+Esegui questi comandi prima di consegnare modifiche:
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+```
+
+Per generare APK release separati per ABI:
+
+```bash
+flutter build apk --release --split-per-abi
+```
+
+L'APK ARM64 atteso si trova in:
+
+```text
+build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+```
 
 ## Generare l'APK con GitHub Actions
 
-1. Crea su GitHub un repository vuoto, per esempio `MerlinoTracker`.
-2. Estrai tutto il contenuto di questo ZIP.
-3. Carica **tutti** i file e le cartelle nel repository, inclusa `.github`.
-4. Apri la scheda **Actions** del repository.
-5. Seleziona **Build Android APK**.
-6. Premi **Run workflow**.
-7. Al termine apri la build completata.
-8. Nella sezione **Artifacts** scarica `MerlinoTracker-v0.1-APK`.
-9. Estrai lo ZIP generato da GitHub: dentro trovi `MerlinoTracker-v0.1-debug.apk`.
+1. Apri la scheda **Actions** del repository.
+2. Seleziona **Build Android APK**.
+3. Premi **Run workflow** oppure esegui un push su `main`.
+4. La pipeline esegue `flutter pub get`, `flutter analyze` e `flutter test`.
+5. La pipeline compila con `flutter build apk --release --split-per-abi`.
+6. Al termine scarica l'artifact `MerlinoTracker-v0.2-ARM64`, che contiene `app-arm64-v8a-release.apk`.
 
-## Installazione su Android
+## Modifiche dalla v0.1 alla v0.2
 
-Invia l'APK al telefono Android. Aprilo e consenti temporaneamente
-l'installazione di app sconosciute per l'app usata ad aprirlo
-(per esempio Chrome, Drive, WhatsApp o Gestione file).
-
-Android può mostrare un avviso perché è una build debug non pubblicata sul Play Store.
-Non disattivare Play Protect globalmente.
-
-## Come lavora la build
-
-GitHub Actions:
-
-- installa Java 17;
-- installa Flutter stable;
-- genera automaticamente la cartella Android;
-- esegue `flutter pub get`;
-- esegue `flutter analyze`;
-- compila con `flutter build apk --debug`;
-- pubblica l'APK come artefatto.
+- Ricreata la struttura Flutter standard con cartelle `lib/`, `test/` e `android/` versionate.
+- Spostato `app_main.dart` in `lib/main.dart`.
+- Aggiunto un test widget basato su `MerlinoTrackerApp`.
+- Configurato Android con application id e namespace `it.paride.merlino_tracker`.
+- Impostato il nome visibile Android **Merlino Tracker**.
+- Aggiornata GitHub Actions per build release separate per ABI e pubblicazione dell'APK ARM64.
+- Aggiunte regole progetto in `AGENTS.md`.
