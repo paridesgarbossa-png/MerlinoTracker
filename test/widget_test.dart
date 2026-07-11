@@ -6,12 +6,26 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MerlinoTrackerApp());
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.text('Merlino'), findsOneWidget);
     expect(find.text('Trova ora'), findsOneWidget);
     expect(find.text('Modalità live'), findsOneWidget);
-    expect(find.text('Geofence casa'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Fai suonare il collare'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Fai suonare il collare'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Geofence casa'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Geofence casa'), findsOneWidget);
   });
 }
