@@ -43,6 +43,9 @@ jobs:
           mkdir -p lib
           cp app_main.dart lib/main.dart
 
+      - name: Rimuove il test Flutter predefinito
+        run: rm -f test/widget_test.dart
+      
       - name: Installa dipendenze
         run: flutter pub get
 
