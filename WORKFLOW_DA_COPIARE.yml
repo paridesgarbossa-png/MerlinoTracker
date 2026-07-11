@@ -1,0 +1,63 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Scarica progetto
+        uses: actions/checkout@v4
+
+      - name: Installa Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Installa Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Genera progetto Android
+        run: |
+          flutter create \
+            --platforms=android \
+            --org it.paride \
+            --project-name merlino_tracker \
+            .
+
+      - name: Inserisce il codice dell'app
+        run: |
+          mkdir -p lib
+          cp app_main.dart lib/main.dart
+
+      - name: Installa dipendenze
+        run: flutter pub get
+
+      - name: Analizza il progetto
+        run: flutter analyze
+
+      - name: Compila APK
+        run: flutter build apk --debug
+
+      - name: Rinomina APK
+        run: cp build/app/outputs/flutter-apk/app-debug.apk MerlinoTracker-v0.1-debug.apk
+
+      - name: Pubblica APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MerlinoTracker-v0.1-APK
+          path: MerlinoTracker-v0.1-debug.apk
+          retention-days: 30

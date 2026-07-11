@@ -1,0 +1,12 @@
+CARICAMENTO SEMPLICE
+
+1. Carica tutti i file di questa cartella nella pagina GitHub.
+2. Conferma con Commit changes.
+3. Su GitHub premi Add file > Create new file.
+4. Come nome file scrivi:
+   .github/workflows/build-android.yml
+5. Apri WORKFLOW_DA_COPIARE.yml sul PC, copia tutto il contenuto e incollalo nel nuovo file GitHub.
+6. Premi Commit changes.
+7. Apri Actions e avvia Build Android APK.
+
+Nota: WORKFLOW_DA_COPIARE.yml resta nella root solo come copia di sicurezza.
