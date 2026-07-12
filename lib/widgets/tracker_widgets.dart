@@ -3,7 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 class Header extends StatelessWidget {
-  const Header({required this.updateLabel});
+  const Header({super.key, required this.updateLabel});
 
   final String updateLabel;
 
@@ -65,6 +65,7 @@ class Header extends StatelessWidget {
 
 class MapCard extends StatelessWidget {
   const MapCard({
+    super.key,
     required this.mapController,
     required this.home,
     required this.catPosition,
@@ -215,6 +216,7 @@ class MapCard extends StatelessWidget {
 
 class Metric extends StatelessWidget {
   const Metric({
+    super.key,
     required this.label,
     required this.value,
     required this.subtitle,
@@ -266,7 +268,7 @@ class Metric extends StatelessWidget {
 }
 
 class SectionCard extends StatelessWidget {
-  const SectionCard({required this.title, required this.child});
+  const SectionCard({super.key, required this.title, required this.child});
 
   final String title;
   final Widget child;
@@ -297,7 +299,7 @@ class SectionCard extends StatelessWidget {
 }
 
 class CardShell extends StatelessWidget {
-  const CardShell({required this.child});
+  const CardShell({super.key, required this.child});
 
   final Widget child;
 
@@ -331,6 +333,7 @@ class CardShell extends StatelessWidget {
 
 class InfoRow extends StatelessWidget {
   const InfoRow({
+    super.key,
     required this.label,
     required this.value,
     this.valueColor,
@@ -372,6 +375,7 @@ class InfoRow extends StatelessWidget {
 
 class EventRow extends StatelessWidget {
   const EventRow({
+    super.key,
     required this.icon,
     required this.title,
     required this.subtitle,
