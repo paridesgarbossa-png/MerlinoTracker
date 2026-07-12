@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:merlino_tracker/main.dart';
+import 'package:merlino_tracker/app.dart';
 
 void main() {
   testWidgets('MerlinoTrackerApp mostra i controlli principali', (
