@@ -1,28 +1,35 @@
-# Merlino Tracker v0.2
+# Merlino Tracker v0.3
 
-Progetto Android Flutter del tracker GPS per Merlino, riordinato dalla v0.1 in una struttura Flutter standard e pronto per la compilazione Android.
+Progetto Android Flutter del tracker GPS per Merlino. La v0.3 prepara il prototipo con un refactoring interno della struttura Flutter, mantenendo invariati aspetto e comportamento visibile della v0.2.
 
-## Cosa funziona nella v0.2
+## Cosa funziona nella v0.3
 
-Le funzioni visibili del prototipo v0.1 sono mantenute senza cambiamenti intenzionali di comportamento:
+Le funzioni visibili del prototipo v0.2 sono mantenute senza cambiamenti intenzionali di comportamento:
 
-- schermata principale nativa Flutter in `lib/main.dart`;
 - mappa OpenStreetMap;
 - posizione simulata;
 - geofence simulato da 250 metri;
 - indicatori batteria, LTE e precisione GNSS;
 - pulsante **Trova ora**;
 - modalità live simulata;
-- comando buzzer simulato.
+- comando buzzer simulato;
+- dati simulati mostrati nella schermata principale.
 
-Non è ancora collegata a un tracker reale e non include notifiche Firebase, credenziali o segreti.
+Non è collegata a un tracker reale e non include barra inferiore, schermata impostazioni, Firebase, backend, richieste HTTP applicative, credenziali o segreti.
 
 ## Struttura del progetto
 
-- `lib/main.dart`: entrypoint dell'app e widget `MerlinoTrackerApp`.
+- `lib/main.dart`: entrypoint minimo dell'app con `runApp`.
+- `lib/app.dart`: widget `MerlinoTrackerApp`, tema e configurazione Material.
+- `lib/models/tracker_model.dart`: modello immutabile `TrackerModel` con `copyWith`.
+- `lib/services/tracker_service.dart`: simulazione di posizione, batteria, segnale, precisione, velocità, timestamp, modalità live, buzzer e timer.
+- `lib/providers/tracker_controller.dart`: controller `ChangeNotifier` che collega servizio e schermata senza pacchetti esterni di state management.
+- `lib/screens/tracker_screen.dart`: schermata principale del tracker, visivamente identica alla v0.2.
+- `lib/widgets/tracker_widgets.dart`: widget riutilizzabili della UI.
+- `lib/utils/tracker_constants.dart`: costanti condivise, inclusa la posizione casa e il raggio geofence.
 - `test/widget_test.dart`: test widget sui controlli principali della schermata.
 - `android/`: progetto Android Flutter con package `it.paride.merlino_tracker` e nome visibile **Merlino Tracker**.
-- `.github/workflows/build-android.yml`: pipeline CI per analisi, test e build APK release ARM64.
+- `.github/workflows/build-android.yml`: pipeline CI per analisi, test, APK release separati per ABI, APK release universale, verifica firma e pubblicazione artifact.
 - `AGENTS.md`: regole operative per le modifiche future.
 
 ## Sviluppo locale
@@ -41,10 +48,22 @@ Per generare APK release separati per ABI:
 flutter build apk --release --split-per-abi
 ```
 
+Per generare l'APK release universale:
+
+```bash
+flutter build apk --release
+```
+
 L'APK ARM64 atteso si trova in:
 
 ```text
 build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+```
+
+L'APK universale atteso si trova in:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
 ```
 
 ## Generare l'APK con GitHub Actions
@@ -54,25 +73,25 @@ build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 3. Premi **Run workflow** oppure esegui un push su `main`.
 4. La pipeline esegue `flutter pub get`, `flutter analyze` e `flutter test`.
 5. La pipeline compila con `flutter build apk --release --split-per-abi`.
-6. Al termine scarica l'artifact `MerlinoTracker-v0.2-ARM64`, che contiene `app-arm64-v8a-release.apk`.
+6. La pipeline compila anche l'APK universale con `flutter build apk --release`.
+7. La pipeline verifica la firma dell'APK universale con `apksigner verify`.
+8. Al termine scarica gli artifact `MerlinoTracker-v0.3-ARM64` e `MerlinoTracker-v0.3-Universal`.
 
-## Modifiche dalla v0.1 alla v0.2
+## Modifiche dalla v0.2 alla v0.3
 
-- Ricreata la struttura Flutter standard con cartelle `lib/`, `test/` e `android/` versionate.
-- Spostato `app_main.dart` in `lib/main.dart`.
-- Aggiunto un test widget basato su `MerlinoTrackerApp`.
-- Configurato Android con application id e namespace `it.paride.merlino_tracker`.
-- Impostato il nome visibile Android **Merlino Tracker**.
-- Aggiornata GitHub Actions per build release separate per ABI e pubblicazione dell'APK ARM64.
-- Aggiunte regole progetto in `AGENTS.md`.
+- Aggiornata la versione Flutter a `0.3.0+3` senza modificare package Dart, namespace, application id o nome visibile.
+- Ridotto `lib/main.dart` al solo avvio dell'app.
+- Spostato `MerlinoTrackerApp` in `lib/app.dart`.
+- Introdotto `TrackerModel` immutabile con `copyWith`.
+- Spostata la simulazione in `TrackerService`.
+- Introdotto `TrackerController` basato su `ChangeNotifier`.
+- Spostata la schermata principale in `lib/screens/tracker_screen.dart`.
+- Spostati i widget riutilizzabili in `lib/widgets/tracker_widgets.dart`.
+- Aggiornati i test widget per importare l'app dalla nuova struttura.
+- Aggiornati i nomi degli artifact GitHub Actions da v0.2 a v0.3 mantenendo invariato il workflow.
 
-## Correzioni test widget
+## Firma APK v0.3
 
-- Il test widget scorre la `ListView` prima di verificare i controlli della sezione sicurezza non inizialmente visibili.
-- Le schede dell'app usano una superficie `Material` interna per mantenere visivamente lo stesso sfondo e consentire a `SwitchListTile` di gestire correttamente ink e background nei test.
-
-## Firma APK v0.2
-
-- La build release v0.2 usa temporaneamente la firma debug di Android per consentire l'installazione manuale dell'APK fuori dal Play Store durante i test.
-- La pipeline genera sia APK separati per ABI sia un APK universale `app-release.apk`, verifica la firma con `apksigner verify` e pubblica l'artifact `MerlinoTracker-v0.2-Universal`.
+- La build release v0.3 usa temporaneamente la firma debug di Android per consentire l'installazione manuale dell'APK fuori dal Play Store durante i test.
+- La pipeline genera sia APK separati per ABI sia un APK universale `app-release.apk`, verifica la firma con `apksigner verify` e pubblica gli artifact `MerlinoTracker-v0.3-ARM64` e `MerlinoTracker-v0.3-Universal`.
 - Non sono stati aggiunti keystore, password o segreti al repository.

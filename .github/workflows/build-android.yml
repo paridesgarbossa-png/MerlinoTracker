@@ -57,13 +57,13 @@ jobs:
       - name: Pubblica APK ARM64
         uses: actions/upload-artifact@v4
         with:
-          name: MerlinoTracker-v0.2-ARM64
+          name: MerlinoTracker-v0.3-ARM64
           path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
           retention-days: 30
 
       - name: Pubblica APK universale
         uses: actions/upload-artifact@v4
         with:
-          name: MerlinoTracker-v0.2-Universal
+          name: MerlinoTracker-v0.3-Universal
           path: build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
